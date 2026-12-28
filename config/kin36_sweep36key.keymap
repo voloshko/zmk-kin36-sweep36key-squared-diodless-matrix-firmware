@@ -205,14 +205,14 @@
             >;
         };
 
-        // Ergonaut NAV inner two rows; top row replaces absent outer punctuation.
+        // Ergonaut NAV arrows; +/= moved opposite Tab for comfortable two-hand input.
         // F1–F12 stay in FUNC, along with relocated system combos.
         right_layer {
             display-name = "NAVIGATION";
             bindings = <
-  &kp TILDE        &kp RBKT         &kp LBKT         &kp GRAVE        &m_elpipe        &kp BSLH         &kp QMARK        &kp SQT          &kp PIPE         &kp DQT
-  &kp PLUS         &kp LEFT         &kp UP           &kp RIGHT        &kp PAGE_UP      &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp MINUS
-  &kp EQUAL        &kp HOME         &kp DOWN         &kp END          &kp PAGE_DOWN    &kp HOME         &kp PAGE_DOWN    &kp PAGE_UP      &kp END          &kp UNDER
+  &kp TILDE        &kp RBKT         &kp LBKT         &kp GRAVE        &m_elpipe        &kp PLUS         &kp QMARK        &kp SQT          &kp EQUAL        &kp DQT
+  &kp BSLH         &kp LEFT         &kp UP           &kp RIGHT        &kp PAGE_UP      &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp MINUS
+  &kp PIPE         &kp HOME         &kp DOWN         &kp END          &kp PAGE_DOWN    &kp HOME         &kp PAGE_DOWN    &kp PAGE_UP      &kp END          &kp UNDER
                      &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
