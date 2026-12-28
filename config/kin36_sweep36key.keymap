@@ -60,6 +60,33 @@
     // chosen { zmk,charmap = &charmap_us; };
 
     behaviors {
+        // Positional home-row hold-taps prevent fast same-hand rolls
+        // from producing accidental Alt/Option (notably on Russian-PC).
+        // Keep the Ergonaut timing and allow deliberate holds after 180ms.
+        hml: home_row_mod_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <180>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <100>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 30 31 32 33 34 35>;
+            hold-trigger-on-release;
+        };
+
+        hmr: home_row_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <180>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <100>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31 32 33 34 35>;
+            hold-trigger-on-release;
+        };
+
         mmv {
             acceleration-exponent = <1>;      // 1
             time-to-max-speed-ms = <300>;    // 40
@@ -89,7 +116,7 @@
             display-name = "DEFAULT";
             bindings = <
   &kp Q  &kp W       &kp E        &kp R                 &kp T             &kp Y    &kp U       &kp I        &kp O       &kp P
-  &mt LGUI A  &mt LALT S  &mt LCTRL D  &mt LSHFT F  &kp G    &kp H  &mt RSHFT J  &mt RCTRL K  &mt RALT L  &mt RGUI SEMICOLON
+  &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F  &kp G    &kp H  &hmr RSHFT J  &hmr RCTRL K  &hmr RALT L  &hmr RGUI SEMICOLON
   &kp Z  &kp X       &kp C        &kp V                 &kp B             &kp N    &kp M       &kp COMMA    &kp DOT     &kp FSLH
                      &lt 2 TAB    &mt LSHFT SPACE  &lt 3 KP_ENTER    &kp ESC  &kp SPACE   &kp BSPC
             >;
@@ -99,7 +126,7 @@
             display-name = "WIN";
             bindings = <
   &kp Q  &kp W       &kp E       &kp R        &kp T          &kp Y      &kp U        &kp I       &kp O       &kp P
-  &mt LCTRL A  &mt LALT S  &mt LGUI D  &mt LSHFT F  &kp G    &kp H  &mt RSHFT J  &mt RGUI K  &mt RALT L  &mt RCTRL BSPC
+  &hml LCTRL A  &hml LALT S  &hml LGUI D  &hml LSHFT F  &kp G    &kp H  &hmr RSHFT J  &hmr RGUI K  &hmr RALT L  &hmr RCTRL BSPC
   &kp Z  &kp X       &kp C       &kp V        &kp B          &kp N      &kp M        &kp COMMA   &kp DOT     &kp ENTER
                      &trans      &lt LEF TAB  &lt 3 ENTER    &kp SPACE  &trans       &trans
             >;
