@@ -121,6 +121,58 @@
         };
     };
 
+    // Operator macros from ergonaut_fixed @ ac3fc39.
+    macros {
+        m_elpipe: m_elpipe {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp PIPE &kp GT &kp SPACE>;
+            label = "M_ELPIPE";
+        };
+
+        m_insl: m_insl {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp I &kp N &kp S &kp L>;
+            label = "M_INSL";
+        };
+
+        m_leq: m_leq {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp SPACE &kp LT &kp EQUAL &kp SPACE>;
+            label = "Less Equal";
+        };
+
+        m_req: m_req {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp SPACE &kp EQUAL &kp GT &kp SPACE>;
+            label = "More Equal";
+        };
+
+        m_elmap: m_elmap {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp PRCNT &kp LEFT_BRACE &kp SPACE>;
+            label = "Elixir map";
+        };
+
+        m_ldsh: m_ldsh {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp SPACE &kp LT &kp MINUS &kp SPACE>;
+            label = "Left Arrow";
+        };
+
+        m_rdsh: m_rdsh {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp SPACE &kp MINUS &kp GT &kp SPACE>;
+            label = "Right Arrow";
+        };
+    };
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
@@ -153,23 +205,26 @@
             >;
         };
 
+        // Ergonaut NAV inner two rows; top row replaces absent outer punctuation.
+        // F1–F12 stay in FUNC, along with relocated system combos.
         right_layer {
             display-name = "NAVIGATION";
             bindings = <
-  &kp SEMI  &kp RBKT  &kp RBRC  &kp RPAR  &kp PSCRN    &kp BSLH    &kp UNDER  &kp PLUS   &kp PIPE   &kp QMARK
-  &kp DEL  &kp LEFT  &kp UP     &kp RIGHT  &kp PG_UP   &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &kp CAPS
-  &kp INS  &kp HOME  &kp DOWN   &kp END    &kp PG_DN   &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &bootloader
-                     &trans     &trans   &trans     &trans    &trans     &trans
+  &kp TILDE        &kp RBKT         &kp LBKT         &kp GRAVE        &m_elpipe        &kp BSLH         &kp QMARK        &kp SQT          &kp PIPE         &kp DQT
+  &kp PLUS         &kp LEFT         &kp UP           &kp RIGHT        &kp PAGE_UP      &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp MINUS
+  &kp EQUAL        &kp HOME         &kp DOWN         &kp END          &kp PAGE_DOWN    &kp HOME         &kp PAGE_DOWN    &kp PAGE_UP      &kp END          &kp UNDER
+                     &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
+        // Exact 30 inner Ergonaut SYM positions (outer columns omitted).
         left_layer {
             display-name = "SYMBOL & NUM";
             bindings = <
-  &kp TILDE &kp AT    &kp HASH  &kp DLLR  &kp PRCNT      &kp CARET   &kp AMPS   &kp ASTRK  &kp GRAVE  &kp DQT
-  &kp EXCL  &kp LBKT  &kp LBRC  &kp LPAR  &tog MOUSE         &kp FSLH    &kp MINUS  &kp EQUAL  &kp COLON  &kp SQT
-  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0
-                      &trans    &trans    &trans         &trans      &trans     &trans
+  &kp LEFT_BRACE   &m_ldsh          &kp MINUS        &m_rdsh          &m_elmap         &m_insl          &m_leq           &kp EQUAL        &m_req           &kp RIGHT_BRACE
+  &kp EXCL         &kp AT           &kp HASH         &kp DLLR         &kp PRCNT        &kp CARET        &kp AMPS         &kp STAR         &kp LPAR         &kp RPAR
+  &kp N1           &kp N2           &kp N3           &kp N4           &kp N5           &kp N6           &kp N7           &kp N8           &kp N9           &kp N0
+                     &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
