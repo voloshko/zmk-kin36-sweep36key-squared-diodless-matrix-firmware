@@ -210,8 +210,8 @@
         right_layer {
             display-name = "NAVIGATION";
             bindings = <
-  &kp TILDE        &kp LBKT         &kp RBKT         &kp GRAVE        &m_elpipe        &kp PLUS         &kp QMARK        &kp MINUS        &kp EQUAL        &kp DQT
-  &kp BSLH         &kp LEFT         &kp UP           &kp RIGHT        &kp PAGE_UP      &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp SQT
+  &kp TILDE        &kp LBKT         &kp RBKT         &kp GRAVE        &m_elpipe        &kp PLUS         &kp QMARK        &kp RIGHT        &kp EQUAL        &kp DQT
+  &kp BSLH         &kp LEFT         &kp UP           &kp RIGHT        &kp PAGE_UP      &kp LEFT         &kp DOWN         &kp UP           &kp MINUS        &kp SQT
   &kp PIPE         &kp HOME         &kp DOWN         &kp END          &kp PAGE_DOWN    &kp HOME         &kp PAGE_DOWN    &kp PAGE_UP      &kp END          &kp UNDER
                      &trans  &trans  &trans  &trans  &trans  &trans
             >;
