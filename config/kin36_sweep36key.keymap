@@ -200,7 +200,7 @@
             bindings = <
   &kp Q  &kp W       &kp E       &kp R        &kp T          &kp Y      &kp U        &kp I       &kp O       &kp P
   &hml LCTRL A  &hml LALT S  &hml LGUI D  &hml LSHFT F  &kp G    &kp H  &hmr RSHFT J  &hmr RGUI K  &hmr RALT L  &hmr RCTRL BSPC
-  &kp Z  &kp X       &kp C       &kp V        &kp B          &kp N      &kp M        &td_comma   &td_dot     &kp ENTER
+  &kp Z  &kp X       &kp C       &kp V        &kp B          &kp N      &kp M        &td_comma   &td_dot     &kp FSLH
                      &trans      &trans      &trans         &trans      &trans    &trans
             >;
         };
@@ -210,9 +210,9 @@
         right_layer {
             display-name = "NAVIGATION";
             bindings = <
-  &kp TILDE        &kp LBKT         &kp RBKT         &kp GRAVE        &m_elpipe        &kp PLUS         &kp QMARK        &kp RIGHT        &kp EQUAL        &kp DQT
+  &kp TILDE        &kp LBKT         &kp RBKT         &kp GRAVE        &m_elpipe        &kp PLUS         &kp UNDER        &kp RIGHT        &kp EQUAL        &kp DQT
   &kp BSLH         &kp LEFT         &kp UP           &kp RIGHT        &kp PAGE_UP      &kp LEFT         &kp DOWN         &kp UP           &kp MINUS        &kp SQT
-  &kp PIPE         &kp HOME         &kp DOWN         &kp END          &kp PAGE_DOWN    &kp HOME         &kp PAGE_DOWN    &kp PAGE_UP      &kp END          &kp UNDER
+  &kp PIPE         &kp HOME         &kp DOWN         &kp END          &kp PAGE_DOWN    &kp HOME         &kp PAGE_DOWN    &kp PAGE_UP      &kp END          &kp QMARK
                      &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
